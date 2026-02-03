@@ -1,70 +1,85 @@
-# Getting Started with Create React App
+🐳 Docker Practice – MyWebApp
+📖 Overview
+This repository documents my hands-on journey with Docker.
+I practiced building, tagging, running, and managing containers for a simple Node.js/React  app (mywebapp).
+The goal is to strengthen my understanding of containerization and prepare for deploying real-world applications.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+🚀 What I Learned Today
+🔹 Image Management
+Built custom images (mywebapp:01, mywebapp:02) using Node.js  base image.
 
-## Available Scripts
+Learned that multiple tags can point to the same image ID.
 
-In the project directory, you can run:
+Used docker rmi and docker system prune -a to clean up unused images and reclaim space.
 
-### `npm start`
+🔹 Container Lifecycle
+Ran containers with docker run -d -p <host_port>:<container_port> <image>.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Solved port conflicts (Bind for 0.0.0.0:3000 failed) by mapping to different host ports (3001, 3002).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Used docker stop and docker rm to manage running and exited containers.
 
-### `npm test`
+Practiced --rm flag for auto-removal after stopping.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+🔹 Debugging & Errors
+Encountered npm SIGTERM errors when running React dev server inside Docker.
 
-### `npm run build`
+Learned that dev builds are not optimized; for production, need npm run build.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Fixed small mistakes like typing doker instead of docker 😅.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+🔹 Best Practices Learned
+Always tag images meaningfully (mywebapp:01, mywebapp:02).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Use docker ps -a to check container states.
 
-### `npm run eject`
+Clean up unused containers/images to save disk space.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Map ports carefully to avoid conflicts.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+📌 Next Steps
+Create a multi-stage Dockerfile to reduce image size.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Deploy the production build of React app instead of dev server.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Push images to Docker Hub (docker push <username>/<repo>:tag).
 
-## Learn More
+Explore Docker Compose for running multiple services together.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+🛠 Commands Reference
+bash
+# Build image with tag
+docker build -t mywebapp:01 .
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# Run container with port mapping
+docker run -d --rm -p 3001:3000 mywebapp:01
 
-### Code Splitting
+# List images
+docker image ls
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# List containers
+docker ps -a
 
-### Analyzing the Bundle Size
+# Stop container
+docker stop <container_name_or_id>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+# Remove image
+docker rmi mywebapp:02
 
-### Making a Progressive Web App
+# Clean up unused resources
+docker system prune -a
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
+📂 Repository Structure
+Code
+/testapp
+  ├── Dockerfile
+  ├── package.json
+  ├── src/
+  └── README.md   <-- this file
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+✨ Author:-
 
-### Deployment
+Rahul Shukla – Devops Engineer 
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+* Learning Docker step by step to build scalable applications 🚀
